@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لنورا ❤️</title>
+
+<style>
+body{
+margin:0;
+padding:0;
+overflow:hidden;
+background:#ffd6e7;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+.card{
+background:rgba(255,255,255,0.35);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+text-align:center;
+width:320px;
+}
+
+.loveTitle{
+font-size:26px;
+font-weight:700;
+color:#b30059;
+margin-bottom:20px;
+}
+
+input{
+padding:12px;
+border-radius:15px;
+border:none;
+font-size:18px;
+text-align:center;
+width:100%;
+margin-bottom:15px;
+}
+
+button{
+padding:12px;
+border:none;
+border-radius:15px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+font-size:16px;
+width:100%;
+}
+
+#mainContent{
+display:none;
+text-align:center;
+padding:30px;
+width:90%;
+max-width:1000px;
+}
+
+#message{
+font-size:28px;
+font-weight:700;
+color:#b30059;
+opacity:0;
+transition:opacity 1s ease-in-out;
+line-height:1.8;
+}
+
+/* قلوب متحركة */
+.heart{
+position:absolute;
+color:#ff4d88;
+animation:float linear infinite;
+opacity:0.6;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="loginScreen">
+<div class="loveTitle">بحبك ينور حياتي</div>
+<input type="text" id="pass" placeholder="اكتب الباسورد">
+<button onclick="checkPass()">دخول ❤️</button>
+</div>
+
+<div id="mainContent">
+<div id="message"></div>
+</div>
+
+<audio id="song" loop>
+<source src="kolhayaty.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const correctPassword="28/1/2026";
+const song=document.getElementById("song");
+
+function checkPass(){
+let password=document.getElementById("pass").value;
+if(password===correctPassword){
+document.getElementById("loginScreen").style.display="none";
+document.getElementById("mainContent").style.display="block";
+
+song.currentTime=15;
+song.play();
+
+startShow();
+startHearts();
+}else{
+alert("الباسورد غلط 😢");
+}
+}
+
+const translations=[
+"بحبك يا نورا يا أغلى حاجة في حياتي ❤️",
+"I love you Nora ❤️",
+"我爱你诺拉 ❤️",
+"Te amo Nora ❤️",
+"मैं तुमसे प्यार करता हूँ नोरा ❤️",
+"Je t'aime Nora ❤️",
+"Eu te amo Nora ❤️",
+"Я люблю тебя, Нора ❤️",
+"Ich liebe dich Nora ❤️",
+"愛してるノラ ❤️"
+];
+
+const longMessage="بقالنا شهر مع بعض ينور عيني وهنفضل مع بعض لاخر يوم ف عمرنا يروووح رووووحي وهضفل احبك طول عمري وهفضل ابينلك دا طول حياتي يعمري وعمري ابدا ما هزهق ولا همل ولا هتحسي اني متغير ولا اي حاجه ولو لقيتي كدا اعرفي اني مدايق او زعلان وحاولي تفكيني ينن عيوني بحبك اوووي اوووي اوووي ❤️";
+
+const extraMessage="هتفضلي بنتي ومراتي وصحبتي وحبيبتي و كل حاجه ف حياتي وهتفضلي انتي فرحه ايامي وهتفضلي شريكه عمري وهتفضلي كل حاجه ليا يبنتي والله بحبك اووي اووي اووي اووي ومستني اليوم اللي تبقي في بتاعتي قدام الناس كلها يعيون حبيبك والله ❤️";
+
+const newBigMessage="فاكر اول كلامنا وهفضل فاكر كل كلمه قولناها ف الشات وكل لحظه حلوه بينا وكل لحظه وحشه لان انتي بقيتي كل حاجه ف حياتي بجد انا بحبك اووي اووي اووي اووي ومش عايز غيرك ف حياتي بحبك اووي اووي اووي اووي يروووووحي";
+
+let index=0;
+const msg=document.getElementById("message");
+
+function showText(text,duration,callback){
+msg.style.opacity=0;
+setTimeout(()=>{
+msg.textContent=text;
+msg.style.opacity=1;
+},1000);
+
+setTimeout(()=>{
+msg.style.opacity=0;
+setTimeout(callback,1000);
+},duration);
+}
+
+function startShow(){
+if(index<translations.length){
+showText(translations[index],7000,()=>{
+index++;
+startShow();
+});
+}else if(index===translations.length){
+showText(longMessage,20000,()=>{
+index++;
+startShow();
+});
+}else if(index===translations.length+1){
+showText(extraMessage,15000,()=>{
+index++;
+startShow();
+});
+}else if(index===translations.length+2){
+showText(newBigMessage,20000,()=>{
+// بعد انتهاء الرسالة الكبيرة ممكن توقف هنا أو تعمل أي حاجة تانية
+});
+}
+}
+
+function startHearts(){
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*25+15)+"px";
+heart.style.animationDuration=(Math.random()*5+5)+"s";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},10000);
+},300);
+}
+</script>
+
+</body>
+</html>
